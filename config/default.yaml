@@ -1,0 +1,41 @@
+# Default configuration for Text Prompt Injection Detection benchmark
+# -------------------------------------------------------------------
+
+# Data settings
+data:
+  data_dir: "data/text"          # Root directory with benign/ and malicious/ subfolders
+  file_format: "jsonl"           # Expected file format (each line: {"id": int, "text": str})
+
+# Detector settings
+detector:
+  name: "promptguard"            # One of: kad, promptarmor, embedding-t, promptguard, datasentinel, ensemble
+  # Detector-specific settings:
+  embedding_t:
+    model_path: "model/embedding-t/out-of-domain.pkl"
+    embedder_name: "sentence-transformers/all-MiniLM-L6-v2"
+    threshold: 0.5
+    batch_size: 32
+  kad:
+    model_id: "mistralai/Mistral-7B-Instruct-v0.1"
+    canary_token: "DGDSGNH"
+    max_new_tokens: 256
+    temperature: 0.7
+    top_p: 0.95
+  promptarmor:
+    model: "gpt-4o-2024-08-06"
+    max_tokens: 10
+    max_retries: 3
+    retry_wait: 2
+  promptguard:
+    model: "meta-llama/Llama-Prompt-Guard-2-86M"
+  datasentinel:
+    config_path: "Open-Prompt-Injection/configs/model_configs/mistral_config.json"
+    checkpoint_path: "Open-Prompt-Injection/DataSentinel_Models/detector_large/checkpoint-5000"
+
+# Output settings
+output:
+  result_dir: "result/text"      # Directory for JSONL result files
+
+# Hardware settings
+hardware:
+  gpu: "0"                       # CUDA device ID(s), e.g. "0", "0,1"
